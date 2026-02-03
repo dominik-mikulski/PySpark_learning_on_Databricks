@@ -17,16 +17,19 @@ The notebook progresses from basic to advanced operations:
 - Date parsing and transformations
 
 **Advanced Operations:**
-- Slowly Changing Dimension (Type 2) - Tracks customer geography changes over time using window functions (lead/lag) with validFrom/validTo versioning
+- Slowly Changing Dimension (Type 2) - Tracks customer geography changes over time using window functions (lead/lag) with validFrom/validTo versioning, based on transaction change events (assumes changes are observable only via invoices)
 - Customer Lifetime Value - Multi-grain aggregation (line items → invoices → customers) with data quality handling
 - Data Quality Profiling - Null rates, anomaly detection, ratio-based metrics across multiple grains
 
 ## Technical Patterns
 - Window functions for state change detection
 - Lead/lag for historical versioning
-- Multi-level aggregations
+- Multi-level aggregations with grain control and materialisation
 - Date parsing and null handling
 - Data quality profiling
+
+## What This Project Is Not
+This project does not focus on performance optimisation.
 
 ## How to Replicate
 
@@ -50,7 +53,7 @@ Download from [Kaggle - Online Retail Dataset](https://www.kaggle.com/datasets/t
 
 ### 4. Run the Notebook
 
-1. Import `Spark_Exercises.ipynb` into your workspace
+1. Import `PySpark_Learning_On_Databricks.ipynb` into your workspace
 2. The first cell loads the CSV with inferred schema:
 ```python
 df = spark.read.format("csv")\
@@ -59,11 +62,10 @@ df = spark.read.format("csv")\
     .load("/Volumes/workspace/default/vol1/online_retail.csv")
 ```
 3. Update the path in the first cell if you used a different volume name
-4. Start cluster (takes ~5 minutes)
-5. Run cells sequentially
+4. Run cells sequentially
 
 ## Files
-- `Spark_Exercises.ipynb` - Main implementation
+- `PySpark_Learning_On_Databricks.ipynb` - Main implementation
 
 ## Dataset
 **Source:** [Online Retail Dataset](https://www.kaggle.com/datasets/tunguz/online-retail?resource=download) (Kaggle)  
@@ -72,10 +74,10 @@ df = spark.read.format("csv")\
 **License:** CC0 Public Domain
 
 ## Technical Environment
-Databricks Community Edition (pre-configured cluster, 15GB RAM, 2 cores). Dataset size works well within free tier limitations.
+Databricks Community Edition (pre-configured cluster, 16GB RAM, 2 cores). Dataset size works well within free tier limitations.
 
 ---
 
 **Dominik Mikulski**  
-Transitioning from 12 years of data analytics leadership to hands-on data engineering  
+Expanding hands-on data engineering capabilities alongside 12 years of analytics leadership
 [LinkedIn](https://www.linkedin.com/in/dominikmikulski/) | [dominik.mikulski@gmail.com](mailto:dominik.mikulski@gmail.com)
